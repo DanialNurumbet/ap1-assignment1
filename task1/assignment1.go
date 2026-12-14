@@ -38,6 +38,52 @@ func Factorize(n int) string {
 	return answer
 }
 
+func IsPerfect(n int) bool {
+	sum := 1
+	for i := 2; i*i <= n; i++ {
+		if n%i == 0 {
+			sum += i
+
+			if i != n/i {
+				sum += n / i
+			}
+		}
+	}
+	return sum == n
+}
+
+func IsArmstrong(n int) bool {
+	orig := n
+	temp := n
+	digits := 0
+
+	for temp > 0 {
+		digits++
+		temp /= 10
+	}
+
+	if orig == 0 {
+		digits = 1
+	}
+
+	temp = orig
+	sum := 0
+
+	for temp > 0 {
+		digit := temp % 10
+
+		power := 1
+		for i := 0; i < digits; i++ {
+			power *= digit
+		}
+
+		sum += power
+		temp /= 10
+	}
+
+	return sum == orig
+}
+
 func main() {
 	n1 := 360
 	n2 := 97
@@ -49,4 +95,16 @@ func main() {
 	fmt.Println(n3, " = ", Factorize(n3))
 	fmt.Println(n4, " = ", Factorize(n4))
 	fmt.Println(n5, " = ", Factorize(n5))
+
+	for n := 1; n <= 10000; n++ {
+		if IsPerfect(n) {
+			fmt.Println(n)
+		}
+	}
+
+	for n := 1; n <= 10000; n++ {
+		if IsArmstrong(n) {
+			fmt.Println(n)
+		}
+	}
 }
